@@ -895,6 +895,154 @@ em {
     color: rgba(255, 255, 255, 0.62);
 }
 
+
+
+/* =========================================================
+   BRIO GALLERY SLIDESHOW
+========================================================= */
+
+.gallery-section {
+    overflow: hidden;
+}
+
+.gallery-inner {
+    max-width: 1000px;
+}
+
+.gallery-slider {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 55px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #17110d;
+    box-shadow: 0 20px 60px rgba(11, 11, 10, 0.16);
+}
+
+.gallery-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.gallery-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 253, 249, 0.65);
+    border-radius: 50%;
+    background: rgba(11, 11, 10, 0.45);
+    color: #fffdf9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-arrow:hover {
+    background: rgba(111, 78, 55, 0.88);
+    border-color: #a67c52;
+}
+
+.gallery-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+}
+
+.gallery-prev {
+    left: 22px;
+}
+
+.gallery-next {
+    right: 22px;
+}
+
+.gallery-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+}
+
+.gallery-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 253, 249, 0.5);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.gallery-dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: #fffdf9;
+}
+
+@media (max-width: 700px) {
+    .gallery-slider {
+        margin-top: 40px;
+    }
+
+    .gallery-track {
+        aspect-ratio: 4 / 3;
+    }
+
+    .gallery-arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .gallery-prev {
+        left: 12px;
+    }
+
+    .gallery-next {
+        right: 12px;
+    }
+
+    .gallery-dots {
+        bottom: 14px;
+    }
+}
+
 /* =========================================================
    LOCATION
 ========================================================= */
@@ -1643,5 +1791,171 @@ em {
 @media (max-width: 700px) {
     .item-note {
         font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   BRIO HERO PHOTO — 123.jpg
+   Circular crop + soft fade where it meets the headline
+========================================================= */
+
+.hero-photo {
+    width: min(420px, 33vw) !important;
+    height: min(420px, 33vw) !important;
+    right: max(4%, calc((100% - 1180px) / 2 - 10px)) !important;
+    border: 2px solid rgba(166, 124, 82, 0.62) !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+/* Softly fade the left side of the photo into the black hero
+   so it can sit slightly over the text without a hard edge. */
+.hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 11, 10, 0.92) 0%,
+        rgba(11, 11, 10, 0.58) 9%,
+        rgba(11, 11, 10, 0.22) 18%,
+        rgba(11, 11, 10, 0.00) 34%,
+        rgba(11, 11, 10, 0.00) 100%
+    );
+}
+
+.hero-photo img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 50% !important;
+    transform: scale(1.03) !important;
+    transition: transform 0.6s ease, opacity 0.4s ease !important;
+}
+
+.hero-photo:hover img {
+    transform: scale(1.07) !important;
+}
+
+/* Let the photo sit a little closer to the headline on desktop. */
+@media (min-width: 1001px) {
+    .hero-content {
+        padding-right: min(390px, 32vw) !important;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1000px) and (min-width: 651px) {
+    .hero-photo {
+        width: 330px !important;
+        height: 330px !important;
+        right: 4% !important;
+    }
+
+    .hero-content {
+        padding-right: 36% !important;
+    }
+}
+
+/* Mobile: keep the clean circular image below the text. */
+@media (max-width: 650px) {
+    .hero-photo {
+        width: min(300px, 72vw) !important;
+        height: min(300px, 72vw) !important;
+        right: auto !important;
+    }
+
+    .hero-photo::after {
+        background: linear-gradient(
+            90deg,
+            rgba(11, 11, 10, 0.45) 0%,
+            rgba(11, 11, 10, 0.00) 35%,
+            rgba(11, 11, 10, 0.00) 100%
+        );
+    }
+}
+
+
+/* =========================================================
+   HERO PHOTO — FULL IMAGE / NO CIRCLE
+   Keep the soft fade on the left edge only.
+========================================================= */
+
+.hero-photo {
+    width: min(430px, 34vw) !important;
+    height: min(520px, 46vw) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.hero-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* Fade only the left side into the black background. */
+.hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 0 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(11, 11, 10, 1) 0%,
+        rgba(11, 11, 10, 0.78) 7%,
+        rgba(11, 11, 10, 0.40) 14%,
+        rgba(11, 11, 10, 0.12) 23%,
+        rgba(11, 11, 10, 0) 34%,
+        rgba(11, 11, 10, 0) 100%
+    );
+}
+
+.hero-photo:hover img {
+    transform: none !important;
+}
+
+/* Tablet */
+@media (max-width: 1000px) and (min-width: 651px) {
+    .hero-photo {
+        width: 360px !important;
+        height: 440px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .hero-photo {
+        width: min(92vw, 430px) !important;
+        height: auto !important;
+        aspect-ratio: 4 / 5 !important;
+        margin: 45px auto 0 !important;
+    }
+
+    .hero-photo img {
+        object-fit: contain !important;
+    }
+
+    .hero-photo::after {
+        background: linear-gradient(
+            90deg,
+            rgba(11, 11, 10, 0.75) 0%,
+            rgba(11, 11, 10, 0.22) 16%,
+            rgba(11, 11, 10, 0) 32%,
+            rgba(11, 11, 10, 0) 100%
+        );
     }
 }
