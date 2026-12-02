@@ -1959,3 +1959,75 @@ em {
         );
     }
 }
+
+
+/* =========================================================
+   MOBILE HERO PHOTO — LEFT SIDE + SOFT FADE
+   Mobile-only adjustment. Desktop/tablet styles remain unchanged.
+========================================================= */
+@media (max-width: 650px) {
+    .hero {
+        position: relative !important;
+        min-height: 900px !important;
+        overflow: hidden !important;
+    }
+
+    /* Keep the photo on the left side of the hero. */
+    .hero-photo {
+        position: absolute !important;
+        top: 72px !important;
+        left: 0 !important;
+        right: auto !important;
+        width: 48vw !important;
+        height: calc(100% - 72px) !important;
+        margin: 0 !important;
+        z-index: 1 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        background: transparent !important;
+    }
+
+    /* Show the photo as a full rectangular image without the circle crop. */
+    .hero-photo img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    /* Fade the right side of the image into the black background/text area. */
+    .hero-photo::after {
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 2 !important;
+        pointer-events: none !important;
+        border-radius: 0 !important;
+        background: linear-gradient(
+            90deg,
+            rgba(11, 11, 10, 0) 0%,
+            rgba(11, 11, 10, 0) 38%,
+            rgba(11, 11, 10, 0.18) 52%,
+            rgba(11, 11, 10, 0.55) 72%,
+            rgba(11, 11, 10, 0.92) 91%,
+            rgba(11, 11, 10, 1) 100%
+        ) !important;
+    }
+
+    /* Put the text above the fading edge so it stays readable. */
+    .hero-content {
+        position: relative !important;
+        z-index: 3 !important;
+        width: 88% !important;
+        margin-left: 40% !important;
+        padding-right: 5% !important;
+    }
+
+    .hero-bottom {
+        z-index: 4 !important;
+    }
+}
